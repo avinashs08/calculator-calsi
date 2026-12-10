@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -8,10 +9,9 @@ pipeline {
 
     environment {
         DOCKER_REPO = 'avinashs08/calculator-calsi'
-    
+    }
 
-    // Keep your existing stages below
-}    stages {
+    stages {
 
         stage('Checkout') {
             steps {
@@ -62,7 +62,6 @@ pipeline {
                 ]) {
                     bat '''
                         @echo off
-
                         echo Logging in to Docker Hub...
 
                         powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$env:DOCKER_PASSWORD | docker login --username $env:DOCKER_USERNAME --password-stdin; exit $LASTEXITCODE"
@@ -70,11 +69,9 @@ pipeline {
                         if errorlevel 1 exit /b 1
 
                         docker push %DOCKER_REPO%:%BUILD_NUMBER%
-
                         if errorlevel 1 exit /b 1
 
                         docker push %DOCKER_REPO%:latest
-
                         if errorlevel 1 exit /b 1
 
                         docker logout
