@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         DOCKER_REPO = 'avinashs08/calculator-calsi'
-    }
+    
 
     // Keep your existing stages below
 }    stages {
