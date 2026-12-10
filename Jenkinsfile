@@ -1,12 +1,17 @@
-
 pipeline {
     agent any
+
+    tools {
+        jdk 'JDK25'
+        maven 'Maven3'
+    }
 
     environment {
         DOCKER_REPO = 'avinashs08/calculator-calsi'
     }
 
-    stages {
+    // Keep your existing stages below
+}    stages {
 
         stage('Checkout') {
             steps {
